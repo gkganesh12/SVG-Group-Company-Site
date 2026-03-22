@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import GalleryLightbox from '../components/react/GalleryLightbox';
+
+const images = [
+  { src: '/assets/6244-wani-wakad-birds-night-scaled.jpg', alt: 'Wakad Central Park — Aerial Night View', category: 'Exterior' },
+  { src: '/assets/6244-wani-wakad-eye-night-1-scaled.jpg', alt: 'Wakad Central Park — Eye Level Night View', category: 'Exterior' },
+  { src: '/assets/6244-wani-wakad-A2-scaled.jpg', alt: 'Wakad Central Park — Building A2 View', category: 'Exterior' },
+  { src: '/assets/6244-wani-wakad-A2-1-scaled.jpg', alt: 'Wakad Central Park — Building A2 Alternate View', category: 'Exterior' },
+  { src: '/assets/3D_WAKAD_-LR-1.1.jpg', alt: 'Wakad Central Park — 3D Render', category: 'Exterior' },
+  { src: '/assets/V-007-scaled-e1756808487742.jpg', alt: 'Tulsi Kunj — Building Exterior', category: 'Exterior' },
+  { src: '/assets/Screenshot-2025-08-25-at-9.33.53-e1756810102166.png', alt: 'Snehal Apartment — Building Exterior', category: 'Exterior' },
+  { src: '/assets/6244_VIVEK-WANI-wakad_BEDROOM-INT_10.9.24-1.jpg', alt: 'Premium Bedroom Interior', category: 'Interior' },
+  { src: '/assets/6244_VIVEK-WANI-wakad_RESIDENTIAL-LOBBY-INT_18.2.25.jpg', alt: 'Residential Lobby Interior', category: 'Interior' },
+  { src: '/assets/6244_VIVEK-WANI-wakad_RESIDENTIAL-LOBBY-INT_5TH-FLOOR-_18.2.25_.jpg', alt: 'Lobby Interior — 5th Floor', category: 'Interior' },
+  { src: '/assets/6244_VIVEK-WANI-WAKAD_OFFICE-FLOOR-EYE_8.1.25_.jpg', alt: 'Commercial Office Floor View', category: 'Commercial' },
+  { src: '/assets/6244_VIVEK-WANI-WAKAD_OFFICE-FLOOR-EYE_8.1.25_-1.jpg', alt: 'Commercial Office Floor — Alternate View', category: 'Commercial' },
+  { src: '/assets/1bhk-1-scaled.jpg', alt: '1 BHK Floor Plan', category: 'Floor Plans' },
+  { src: '/assets/6244-VIVEK-WANI-FLAT-NO-504-3-BHK-WAKAD-NEW-Edited.png', alt: '3 BHK Floor Plan — Flat No. 504', category: 'Floor Plans' },
+];
+---
+
+<Layout title="Gallery — Project Photos & Renders | SVG Pune">
+  <Header />
+
+  <!-- Hero Section -->
+  <section class="bg-navy pt-32 pb-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+      <p class="animate-hero-text text-gold font-medium text-sm uppercase tracking-[0.3em] mb-4">Gallery</p>
+      <h1 class="animate-hero-text-delay-1 font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold mb-6">
+        Our Work in <span class="text-gradient">Pictures</span>
+      </h1>
+      <p class="animate-hero-text-delay-2 text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
+        Explore our portfolio of premium residential and commercial projects — from stunning exteriors to thoughtfully designed interiors.
+      </p>
+      <div class="section-divider mt-8"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-16 md:py-24 bg-off-white" data-animate>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <GalleryLightbox images={images} client:visible />
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

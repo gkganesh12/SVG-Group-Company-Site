@@ -1,0 +1,290 @@
+---
+import { projects } from '../data/projects';
+
+const navLinks = [
+  { href: '/', label: 'Home', match: 'exact' as const },
+  { href: '/projects/wakad-central-park', label: 'Projects', match: 'prefix' as const, prefix: '/projects', hasDropdown: true },
+  { href: '/services', label: 'Services', match: 'prefix' as const, prefix: '/services' },
+  { href: '/about', label: 'About', match: 'prefix' as const, prefix: '/about' },
+  { href: '/gallery', label: 'Gallery', match: 'prefix' as const, prefix: '/gallery' },
+  { href: '/emi-calculator', label: 'EMI', match: 'prefix' as const, prefix: '/emi-calculator' },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+function isActive(link: typeof navLinks[0]) {
+  if (link.match === 'exact') return currentPath === '/';
+  return currentPath.startsWith(link.prefix!);
+}
+---
+
+<header class="fixed top-0 left-0 right-0 z-50" id="main-header">
+  <div class="nav-bar" id="nav-container">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center cursor-pointer group shrink-0" aria-label="SVG Home">
+        <img
+          src="/assets/svg-logo-full.png"
+          alt="Shree Venkateshwara Group | Pune"
+          class="h-24 sm:h-28 w-auto transition-opacity duration-300 group-hover:opacity-80"
+        />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        {navLinks.map((link) => (
+          link.hasDropdown ? (
+            <div class="projects-dropdown relative">
+              <a
+                href={link.href}
+                class:list={[
+                  'nav-link relative px-4 py-2 text-[13px] font-medium tracking-wide cursor-pointer transition-colors duration-200 inline-flex items-center gap-1',
+                  isActive(link) ? 'text-white' : 'text-white/60 hover:text-white',
+                ]}
+              >
+                {link.label}
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 opacity-50 dropdown-chevron transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                {isActive(link) && (
+                  <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-[2px] bg-gold rounded-full"></span>
+                )}
+              </a>
+              <div class="dropdown-menu absolute top-full left-1/2 pt-2">
+                <div class="bg-charcoal/95 backdrop-blur-xl border border-white/8 rounded-lg overflow-hidden shadow-xl min-w-[220px]">
+                  {projects.map((project) => (
+                    <a
+                      href={`/projects/${project.slug}`}
+                      class:list={[
+                        'flex items-center gap-3 px-4 py-3 transition-colors duration-150 cursor-pointer',
+                        currentPath === `/projects/${project.slug}`
+                          ? 'bg-white/10 text-gold'
+                          : 'text-white/70 hover:bg-white/5 hover:text-white',
+                      ]}
+                    >
+                      <img src={project.heroImage} alt="" class="w-9 h-9 rounded object-cover flex-shrink-0" />
+                      <div>
+                        <p class="text-[13px] font-medium leading-tight">{project.name}</p>
+                        <p class="text-[10px] text-white/35 mt-0.5">{project.location}</p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={link.href}
+              class:list={[
+                'nav-link relative px-4 py-2 text-[13px] font-medium tracking-wide cursor-pointer transition-colors duration-200',
+                isActive(link) ? 'text-white' : 'text-white/60 hover:text-white',
+              ]}
+            >
+              {link.label}
+              {isActive(link) && (
+                <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-[2px] bg-gold rounded-full"></span>
+              )}
+            </a>
+          )
+        ))}
+        <a
+          href="/contact"
+          class="ml-4 px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.1em] rounded-md cursor-pointer transition-all duration-200 bg-gold text-charcoal hover:bg-gold-light"
+        >
+          Book Visit
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="lg:hidden relative w-10 h-10 flex items-center justify-center text-white cursor-pointer"
+        aria-label="Toggle menu"
+        id="mobile-menu-btn"
+      >
+        <div class="hamburger-lines" id="hamburger">
+          <span class="ham-line ham-line-1"></span>
+          <span class="ham-line ham-line-2"></span>
+          <span class="ham-line ham-line-3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== FULLSCREEN MOBILE MENU ===== -->
+<div class="fixed inset-0 z-40 pointer-events-none opacity-0 invisible" id="mobile-menu-overlay">
+  <div class="absolute inset-0 bg-charcoal/95 backdrop-blur-2xl"></div>
+  <div class="relative h-full flex flex-col justify-center pointer-events-auto px-8 py-20">
+    <nav class="space-y-1" aria-label="Mobile navigation">
+      {navLinks.map((link, index) => (
+        <a
+          href={link.href}
+          class:list={[
+            'mobile-nav-item block text-3xl sm:text-4xl font-display font-bold tracking-wide cursor-pointer transition-all duration-500 py-3',
+            isActive(link) ? 'text-gold' : 'text-white/70 hover:text-white hover:pl-4',
+          ]}
+          style={`transition-delay: ${index * 60}ms;`}
+        >
+          <span class="inline-flex items-center gap-4">
+            <span class="text-sm font-mono text-white/20 font-normal">0{index + 1}</span>
+            {link.label}
+          </span>
+        </a>
+      ))}
+    </nav>
+    <div class="mt-12 mobile-nav-item" style="transition-delay: 420ms;">
+      <a href="/contact" class="inline-flex items-center gap-3 px-8 py-4 bg-gold text-charcoal font-semibold rounded-lg cursor-pointer text-sm uppercase tracking-[0.15em] hover:bg-gold-light transition-colors duration-200">
+        Book a Site Visit
+      </a>
+    </div>
+    <div class="mt-auto mobile-nav-item flex items-center gap-6 text-white/30 text-sm" style="transition-delay: 480ms;">
+      <a href="tel:+919921007956" class="hover:text-gold transition-colors cursor-pointer">+91 99210 07956</a>
+      <span class="w-1 h-1 rounded-full bg-white/20"></span>
+      <a href="mailto:info@svg.company" class="hover:text-gold transition-colors cursor-pointer">info@svg.company</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const navContainer = document.getElementById('nav-container');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileOverlay = document.getElementById('mobile-menu-overlay');
+  const hamburger = document.getElementById('hamburger');
+  const navItems = document.querySelectorAll('.mobile-nav-item');
+
+  let menuOpen = false;
+  let isScrolled = false;
+
+  // Scroll: toggle compact state
+  function onScroll() {
+    const scrollY = window.scrollY;
+    if (!navContainer) return;
+
+    if (scrollY > 40 && !isScrolled) {
+      isScrolled = true;
+      navContainer.classList.add('is-scrolled');
+    } else if (scrollY <= 40 && isScrolled) {
+      isScrolled = false;
+      navContainer.classList.remove('is-scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  onScroll();
+
+  // Mobile menu
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      mobileOverlay!.classList.remove('invisible', 'opacity-0', 'pointer-events-none');
+      mobileOverlay!.classList.add('opacity-100', 'pointer-events-auto');
+      hamburger!.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+      navItems.forEach((item, i) => {
+        (item as HTMLElement).style.transitionDelay = `${i * 60 + 100}ms`;
+        item.classList.add('is-visible');
+      });
+    } else {
+      hamburger!.classList.remove('is-active');
+      document.body.style.overflow = '';
+      navItems.forEach((item) => {
+        (item as HTMLElement).style.transitionDelay = '0ms';
+        item.classList.remove('is-visible');
+      });
+      setTimeout(() => {
+        mobileOverlay!.classList.add('opacity-0', 'pointer-events-none');
+        mobileOverlay!.classList.remove('opacity-100', 'pointer-events-auto');
+        setTimeout(() => mobileOverlay!.classList.add('invisible'), 300);
+      }, 200);
+    }
+  }
+  mobileMenuBtn?.addEventListener('click', toggleMenu);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen) toggleMenu(); });
+</script>
+
+<style>
+  /* ===== NAV BAR ===== */
+  .nav-bar {
+    background: rgba(28, 25, 23, 0.6);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease, border-color 0.4s ease;
+  }
+
+  .nav-bar.is-scrolled {
+    background: rgba(28, 25, 23, 0.92);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-color: rgba(255, 255, 255, 0.04);
+  }
+
+  /* ===== NAV LINK underline ===== */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 1.5px;
+    background: rgba(184, 151, 106, 0.4);
+    transform: translateX(-50%);
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover::after { width: 50%; }
+  .nav-link:has(+ .absolute)::after,
+  .nav-link[class*="text-white"]::after { display: none; }
+
+  /* ===== PROJECTS DROPDOWN ===== */
+  .dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .projects-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .projects-dropdown:hover .dropdown-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-lines { width: 18px; height: 12px; position: relative; }
+
+  .ham-line {
+    display: block; position: absolute; width: 100%; height: 1.5px;
+    background: white; border-radius: 1px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+
+  .ham-line-1 { top: 0; }
+  .ham-line-2 { top: 50%; transform: translateY(-50%); }
+  .ham-line-3 { bottom: 0; }
+
+  .is-active .ham-line-1 { top: 50%; transform: translateY(-50%) rotate(45deg); }
+  .is-active .ham-line-2 { opacity: 0; }
+  .is-active .ham-line-3 { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+  /* ===== MOBILE MENU ===== */
+  #mobile-menu-overlay {
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .mobile-nav-item {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .mobile-nav-item.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== REDUCED MOTION ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .nav-bar, .ham-line, .mobile-nav-item, .nav-link::after,
+    #mobile-menu-overlay, .dropdown-menu { transition-duration: 0.01ms !important; }
+  }
+</style>
